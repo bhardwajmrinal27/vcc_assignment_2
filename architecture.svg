@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1100" height="800" viewBox="0 0 1100 800" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#CC6600"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#C0392B"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#27AE60"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2980B9"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#8E44AD"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="800" fill="#F4F6F8" rx="12"/>
+
+  <!-- Title bar -->
+  <rect x="0" y="0" width="1100" height="58" fill="#1A2F45" rx="12"/>
+  <rect x="0" y="46" width="1100" height="12" fill="#1A2F45"/>
+  <text x="550" y="36" text-anchor="middle" fill="white" font-size="21" font-weight="bold">AWS Virtual Machine — Auto-Scaling &amp; Security Architecture</text>
+
+  <!-- INTERNET -->
+  <rect x="20" y="78" width="155" height="105" fill="#E9F7EF" stroke="#27AE60" stroke-width="2" rx="10"/>
+  <text x="97" y="100" text-anchor="middle" fill="#1E8449" font-size="13" font-weight="bold">INTERNET</text>
+  <circle cx="57"  cy="137" r="14" fill="#27AE60"/>
+  <text x="57"  y="142" text-anchor="middle" fill="white" font-size="14">👤</text>
+  <circle cx="97"  cy="137" r="14" fill="#27AE60"/>
+  <text x="97"  y="142" text-anchor="middle" fill="white" font-size="14">👤</text>
+  <circle cx="137" cy="137" r="14" fill="#27AE60"/>
+  <text x="137" y="142" text-anchor="middle" fill="white" font-size="14">👤</text>
+  <text x="97" y="170" text-anchor="middle" fill="#1E8449" font-size="10">HTTP / HTTPS</text>
+
+  <!-- arrow internet -> ALB -->
+  <line x1="175" y1="130" x2="248" y2="130" stroke="#CC6600" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+  <text x="211" y="122" text-anchor="middle" fill="#CC6600" font-size="10">80 / 443</text>
+
+  <!-- ALB-SG label -->
+  <rect x="178" y="78" width="88" height="38" fill="#FDEBD0" stroke="#E59866" stroke-width="1.5" rx="6"/>
+  <text x="222" y="94" text-anchor="middle" fill="#784212" font-size="10" font-weight="bold">alb-sg</text>
+  <text x="222" y="108" text-anchor="middle" fill="#784212" font-size="9">Allow 80, 443</text>
+
+  <!-- ALB -->
+  <rect x="178" y="118" width="160" height="68" fill="#E67E22" stroke="#CA6F1E" stroke-width="2.5" rx="10"/>
+  <text x="258" y="144" text-anchor="middle" fill="white" font-size="13" font-weight="bold">Application</text>
+  <text x="258" y="161" text-anchor="middle" fill="white" font-size="13" font-weight="bold">Load Balancer</text>
+  <text x="258" y="177" text-anchor="middle" fill="#FDEBD0" font-size="10">prod-alb</text>
+
+  <!-- arrow ALB -> Target Group -->
+  <line x1="258" y1="186" x2="258" y2="215" stroke="#CC6600" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+  <!-- Target Group -->
+  <rect x="178" y="215" width="160" height="48" fill="#F0B27A" stroke="#E59866" stroke-width="1.5" rx="8"/>
+  <text x="258" y="235" text-anchor="middle" fill="#7B241C" font-size="11" font-weight="bold">Target Group</text>
+  <text x="258" y="252" text-anchor="middle" fill="#7B241C" font-size="10">prod-target-group</text>
+
+  <!-- arrow Target Group -> VPC -->
+  <line x1="338" y1="239" x2="388" y2="239" stroke="#CC6600" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+  <!-- AWS VPC outer box -->
+  <rect x="388" y="68" width="692" height="590" fill="#EBF5FB" stroke="#2E86C1" stroke-width="2.5" rx="14" stroke-dasharray="8,4"/>
+  <text x="734" y="94" text-anchor="middle" fill="#1A5276" font-size="14" font-weight="bold">AWS VPC: prod-vpc (10.10.0.0/16)  |  Region: us-east-1</text>
+
+  <!-- Subnet 1 -->
+  <rect x="405" y="106" width="320" height="410" fill="#D6EAF8" stroke="#2980B9" stroke-width="1.5" rx="10" stroke-dasharray="5,3"/>
+  <text x="565" y="128" text-anchor="middle" fill="#154360" font-size="11">Subnet: prod-subnet-1 (10.10.1.0/24) — us-east-1a</text>
+
+  <!-- Subnet 2 -->
+  <rect x="740" y="106" width="320" height="410" fill="#D6EAF8" stroke="#2980B9" stroke-width="1.5" rx="10" stroke-dasharray="5,3"/>
+  <text x="900" y="128" text-anchor="middle" fill="#154360" font-size="11">Subnet: prod-subnet-2 (10.10.2.0/24) — us-east-1b</text>
+
+  <!-- web-sg badge subnet 1 -->
+  <rect x="420" y="138" width="290" height="34" fill="#FDEBD0" stroke="#E59866" stroke-width="1.5" rx="6"/>
+  <text x="565" y="152" text-anchor="middle" fill="#784212" font-size="11" font-weight="bold">🛡 web-sg</text>
+  <text x="565" y="165" text-anchor="middle" fill="#784212" font-size="9">HTTP only from alb-sg | SSH from trusted IP only</text>
+
+  <!-- EC2 Instance 1 -->
+  <rect x="430" y="182" width="270" height="118" fill="#2C3E50" stroke="#1A252F" stroke-width="2" rx="9"/>
+  <text x="565" y="206" text-anchor="middle" fill="white" font-size="13" font-weight="bold">EC2 Instance 1</text>
+  <text x="565" y="224" text-anchor="middle" fill="#BDC3C7" font-size="10">t2.micro / Amazon Linux 2023</text>
+  <text x="565" y="241" text-anchor="middle" fill="#F39C12" font-size="10">Apache httpd running</text>
+  <text x="565" y="257" text-anchor="middle" fill="#BDC3C7" font-size="10">10.10.1.10</text>
+  <text x="565" y="274" text-anchor="middle" fill="#2ECC71" font-size="11" font-weight="bold">● Healthy</text>
+  <text x="565" y="291" text-anchor="middle" fill="#85C1E9" font-size="10">prod-launch-template</text>
+
+  <!-- EC2 Instance 2 -->
+  <rect x="755" y="182" width="270" height="118" fill="#2C3E50" stroke="#1A252F" stroke-width="2" rx="9"/>
+  <text x="890" y="206" text-anchor="middle" fill="white" font-size="13" font-weight="bold">EC2 Instance 2</text>
+  <text x="890" y="224" text-anchor="middle" fill="#BDC3C7" font-size="10">t2.micro / Amazon Linux 2023</text>
+  <text x="890" y="241" text-anchor="middle" fill="#F39C12" font-size="10">Apache httpd running</text>
+  <text x="890" y="257" text-anchor="middle" fill="#BDC3C7" font-size="10">10.10.2.10</text>
+  <text x="890" y="274" text-anchor="middle" fill="#2ECC71" font-size="11" font-weight="bold">● Healthy</text>
+  <text x="890" y="291" text-anchor="middle" fill="#85C1E9" font-size="10">prod-launch-template</text>
+
+  <!-- web-sg badge subnet 2 -->
+  <rect x="755" y="138" width="290" height="34" fill="#FDEBD0" stroke="#E59866" stroke-width="1.5" rx="6"/>
+  <text x="900" y="152" text-anchor="middle" fill="#784212" font-size="11" font-weight="bold">🛡 web-sg</text>
+  <text x="900" y="165" text-anchor="middle" fill="#784212" font-size="9">HTTP only from alb-sg | SSH from trusted IP only</text>
+
+  <!-- ASG box -->
+  <rect x="405" y="315" width="655" height="60" fill="#8E44AD" stroke="#6C3483" stroke-width="2" rx="9"/>
+  <text x="732" y="340" text-anchor="middle" fill="white" font-size="13" font-weight="bold">⚡ Auto Scaling Group: prod-asg</text>
+  <text x="732" y="358" text-anchor="middle" fill="#D7BDE2" font-size="11">Target CPU: 60% | Min: 2 | Max: 10 | Warm-up: 60s | Desired: 2</text>
+
+  <!-- Launch Template box -->
+  <rect x="405" y="388" width="655" height="42" fill="#1ABC9C" stroke="#17A589" stroke-width="1.5" rx="8"/>
+  <text x="732" y="406" text-anchor="middle" fill="white" font-size="12" font-weight="bold">📋 Launch Template: prod-launch-template</text>
+  <text x="732" y="422" text-anchor="middle" fill="#D1F2EB" font-size="10">t2.micro | Amazon Linux 2023 | Apache + stress via User Data | prod-ec2-role attached</text>
+
+  <!-- IAM Role box -->
+  <rect x="405" y="443" width="310" height="55" fill="#27AE60" stroke="#1E8449" stroke-width="1.5" rx="8"/>
+  <text x="560" y="462" text-anchor="middle" fill="white" font-size="12" font-weight="bold">🔑 IAM Role: prod-ec2-role</text>
+  <text x="560" y="478" text-anchor="middle" fill="#D5F5E3" font-size="10">CloudWatchAgentServerPolicy</text>
+  <text x="560" y="491" text-anchor="middle" fill="#D5F5E3" font-size="10">AmazonS3ReadOnlyAccess | SSMManagedInstanceCore</text>
+
+  <!-- CloudWatch box -->
+  <rect x="750" y="443" width="310" height="55" fill="#2980B9" stroke="#1F618D" stroke-width="1.5" rx="8"/>
+  <text x="905" y="462" text-anchor="middle" fill="white" font-size="12" font-weight="bold">📊 CloudWatch</text>
+  <text x="905" y="478" text-anchor="middle" fill="#D6EAF8" font-size="10">CPU metrics collected every 60s</text>
+  <text x="905" y="491" text-anchor="middle" fill="#D6EAF8" font-size="10">Triggers ASG scaling alarm at 60% CPU</text>
+
+  <!-- arrow CloudWatch -> ASG -->
+  <line x1="905" y1="443" x2="810" y2="375" stroke="#2980B9" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowBlue)"/>
+
+  <!-- Internet Gateway -->
+  <rect x="405" y="510" width="655" height="38" fill="#E74C3C" stroke="#C0392B" stroke-width="1.5" rx="8"/>
+  <text x="732" y="529" text-anchor="middle" fill="white" font-size="12" font-weight="bold">🌐 Internet Gateway: prod-igw</text>
+  <text x="732" y="545" text-anchor="middle" fill="#FADBD8" font-size="10">Attached to prod-vpc | Route: 0.0.0.0/0 → prod-igw</text>
+
+  <!-- IAM USERS panel -->
+  <rect x="20" y="205" width="350" height="235" fill="#FEF9E7" stroke="#F9A825" stroke-width="2" rx="10"/>
+  <text x="195" y="228" text-anchor="middle" fill="#7D6608" font-size="14" font-weight="bold">🔒 IAM User Access Control</text>
+
+  <rect x="35" y="238" width="320" height="40" fill="#FFF3CD" stroke="#F9A825" stroke-width="1" rx="6"/>
+  <text x="195" y="254" text-anchor="middle" fill="#4A235A" font-size="11" font-weight="bold">Root Account (Owner)</text>
+  <text x="195" y="270" text-anchor="middle" fill="#5D4037" font-size="10">AdministratorAccess — never share credentials</text>
+
+  <rect x="35" y="285" width="320" height="40" fill="#FFF3CD" stroke="#F9A825" stroke-width="1" rx="6"/>
+  <text x="195" y="301" text-anchor="middle" fill="#4A235A" font-size="11" font-weight="bold">DevOps Engineer (IAM User)</text>
+  <text x="195" y="317" text-anchor="middle" fill="#5D4037" font-size="10">AmazonEC2FullAccess only</text>
+
+  <rect x="35" y="332" width="320" height="40" fill="#FFF3CD" stroke="#F9A825" stroke-width="1" rx="6"/>
+  <text x="195" y="348" text-anchor="middle" fill="#4A235A" font-size="11" font-weight="bold">Team Members (IAM Users)</text>
+  <text x="195" y="364" text-anchor="middle" fill="#5D4037" font-size="10">AmazonEC2ReadOnlyAccess — view only</text>
+
+  <text x="195" y="400" text-anchor="middle" fill="#C0392B" font-size="11" font-weight="bold">Least Privilege Enforced for All Identities</text>
+  <text x="195" y="418" text-anchor="middle" fill="#7D6608" font-size="10">EC2 instances use prod-ec2-role (not root)</text>
+
+  <!-- Legend -->
+  <rect x="20" y="665" width="1060" height="118" fill="white" stroke="#BDBDBD" stroke-width="1.5" rx="8"/>
+  <text x="550" y="685" text-anchor="middle" fill="#2C3E50" font-size="13" font-weight="bold">Legend</text>
+
+  <rect x="40"  y="698" width="18" height="13" fill="#E67E22" rx="3"/>
+  <text x="65"  y="709" fill="#333" font-size="11">Load Balancer</text>
+
+  <rect x="175" y="698" width="18" height="13" fill="#2C3E50" rx="3"/>
+  <text x="200" y="709" fill="#333" font-size="11">EC2 Instance</text>
+
+  <rect x="310" y="698" width="18" height="13" fill="#8E44AD" rx="3"/>
+  <text x="335" y="709" fill="#333" font-size="11">Auto Scaling Group</text>
+
+  <rect x="480" y="698" width="18" height="13" fill="#E74C3C" rx="3"/>
+  <text x="505" y="709" fill="#333" font-size="11">Internet Gateway</text>
+
+  <rect x="640" y="698" width="18" height="13" fill="#27AE60" rx="3"/>
+  <text x="665" y="709" fill="#333" font-size="11">IAM / Access Control</text>
+
+  <rect x="810" y="698" width="18" height="13" fill="#2980B9" rx="3"/>
+  <text x="835" y="709" fill="#333" font-size="11">CloudWatch Monitoring</text>
+
+  <line x1="40"  y1="738" x2="60"  y2="738" stroke="#CC6600" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+  <text x="68"  y="742" fill="#333" font-size="11">Traffic flow</text>
+
+  <line x1="175" y1="738" x2="195" y2="738" stroke="#2980B9" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrowBlue)"/>
+  <text x="203" y="742" fill="#333" font-size="11">Metric signal</text>
+
+  <line x1="340" y1="738" x2="360" y2="738" stroke="#2980B9" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="368" y="742" fill="#333" font-size="11">Dashed border = auto-provisioned resource</text>
+</svg>
